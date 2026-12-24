@@ -1,0 +1,24 @@
+# Local development: in-memory H2, no external database needed.
+# Run with: ./gradlew bootRun --args='--spring.profiles.active=dev'
+spring:
+  datasource:
+    url: jdbc:h2:mem:cms;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: true
+
+# Convenient default dev key so the admin API works out of the box locally.
+admin:
+  api-key: ${ADMIN_API_KEY:dev-admin-key}
+
+logging:
+  level:
+    com.reza.cms: DEBUG

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "my-profile-cms": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/absolute/path/to/my-profile-be/build/libs/my-profile-be-0.1.0.jar",
+        "--spring.profiles.active=mcp,dev"
+      ]
+    }
+  }
+}

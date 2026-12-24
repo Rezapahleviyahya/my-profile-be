@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: my-profile-cms
+  # Default profile targets PostgreSQL (production / docker compose).
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cms}
+    username: ${DB_USERNAME:cms}
+    password: ${DB_PASSWORD:cms}
+  jpa:
+    hibernate:
+      # Schema is owned by Flyway; Hibernate only validates it.
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Admin API key. MUST be set in any real deployment; blank disables the admin API (fail closed).
+admin:
+  api-key: ${ADMIN_API_KEY:}
+
+# Frontend revalidation webhook. Blank disables revalidation calls.
+revalidation:
+  url: ${REVALIDATION_URL:}
+  secret: ${REVALIDATION_SECRET:}
+
+logging:
+  level:
+    com.reza.cms: INFO

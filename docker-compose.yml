@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cms
+      POSTGRES_USER: cms
+      POSTGRES_PASSWORD: cms
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cms -d cms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    image: my-profile-be
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: "jdbc:postgresql://db:5432/cms"
+      DB_USERNAME: "cms"
+      DB_PASSWORD: "cms"
+      # REQUIRED: set a strong key to enable the admin API.
+      ADMIN_API_KEY: "${ADMIN_API_KEY:-change-me}"
+      # Optional: notify the frontend to revalidate after writes.
+      #   REVALIDATION_URL: "http://web:3000/api/revalidate"
+      #   REVALIDATION_SECRET: "a-shared-secret"
+      REVALIDATION_URL: "${REVALIDATION_URL:-}"
+      REVALIDATION_SECRET: "${REVALIDATION_SECRET:-}"
+    restart: unless-stopped
+
+volumes:
+  db-data:

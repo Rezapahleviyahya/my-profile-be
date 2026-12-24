@@ -1,0 +1,19 @@
+# MCP stdio server profile.
+#
+# The web server is disabled and the Spring banner is suppressed so that stdout
+# carries only JSON-RPC protocol frames. All logging goes to stderr.
+#
+# Run with: java -jar app.jar --spring.profiles.active=mcp,dev
+# (combine with `dev` for H2, or set DB_* env vars for a shared database).
+spring:
+  main:
+    web-application-type: none
+    banner-mode: "off"
+
+logging:
+  # Send all logs to stderr; stdout is reserved for the MCP protocol.
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
+  level:
+    root: WARN
+    com.reza.cms: INFO
